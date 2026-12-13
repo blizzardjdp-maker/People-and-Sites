@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#112f37"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>People &amp; Sites</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f3;color:#163037;font:16px system-ui,-apple-system,sans-serif}header{background:#112f37;color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 24px}header>div,main{max-width:640px;margin:auto}h1,h2,p{margin:0}h1{font-size:2.1rem;letter-spacing:-.045em}header p{margin-top:5px;color:#bfe0d8}main{padding:18px 16px calc(30px + env(safe-area-inset-bottom))}button,input,textarea,select{font:inherit}button{min-height:44px;border:1px solid #bad1cb;border-radius:12px;background:#fff;color:#163037;padding:8px 14px;font-weight:650;cursor:pointer}.primary{background:#006751;color:white;border-color:#006751}.bar, .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.filters label{margin:0;font-size:.88rem;font-weight:650;min-width:0}.filters select{display:block;width:100%;margin-top:3px;min-height:44px;background:#fff;border:1px solid #90aaa4;color:#163037;border-radius:10px;padding:8px}.bar{justify-content:space-between;margin:15px 0 9px}input,textarea{width:100%;border-radius:10px;border:1px solid #90aaa4;background:#fff;padding:11px;color:#163037}input[type=search]{padding:13px}section{display:grid;gap:9px}.card{display:block;width:100%;text-align:left;padding:13px 15px;overflow-wrap:anywhere}.card strong,.card span{display:block}.card span{font-weight:400;margin-top:3px}.secondary{color:#48615d}.badge{display:inline-block!important;background:#e8f1eb;padding:2px 6px;border-radius:6px;font-size:.85rem;margin-left:6px}details{margin-top:19px;border-top:1px solid #c6d9d3;padding-top:14px}summary{cursor:pointer;padding:7px 0;font-weight:650}.small{font-size:.9rem;color:#45615d;margin:9px 0;line-height:1.45}dialog{max-width:500px;width:calc(100% - 20px);max-height:92dvh;border:0;border-radius:16px;padding:18px;color:inherit}dialog::backdrop{background:#0b202ba0}label{display:block;margin:10px 0}label input,label textarea{display:block;margin-top:4px}.danger{color:#9b2525}.status{min-height:1.45em;color:#365951}.spacer{flex:1}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #168871;outline-offset:2px}
+.az-index{position:fixed;z-index:3;right:max(calc(env(safe-area-inset-right) + 3px),calc((100vw - 640px)/2 + 3px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;width:40px;padding:4px 0;border:1px solid #afc7c0;border-radius:15px;background:#f7faf8;touch-action:none;user-select:none;-webkit-user-select:none}
+.az-index[hidden]{display:none}.az-index button{height:clamp(10px,3.25dvh,22px);min-height:0;padding:0 3px;border:0;border-radius:7px;font-size:clamp(.66rem,1.7dvh,.83rem);line-height:1;background:transparent;color:#006751}.az-index button[aria-disabled=true]{color:#6c7e7a;opacity:.68}.az-index button:focus-visible{outline-offset:-2px}.az-index button.jumped{background:#006751;color:#fff}.az-index .az-top{border-top:1px solid #bad1cb;font-size:.66rem}
+.letter-heading{font-size:.95rem;margin:11px 0 0;color:#365951;scroll-margin-top:calc(10px + env(safe-area-inset-top))}.return-top{margin-top:14px;width:100%}
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;height:100dvh}header{flex:none;padding-block:calc(13px + env(safe-area-inset-top)) 12px}h1{font-size:1.75rem}header p{margin-top:2px}
+main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;padding:10px max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
+.controls{flex:none;min-width:0;border-bottom:1px solid #c6d9d3}.bar{margin:9px 0 3px}
+.controls details{margin-top:0;border-top:0;padding-top:0}.controls summary{padding:4px 0 7px;font-size:.9rem}.controls .status{margin:3px 0 5px;min-height:0}.controls .status:empty{display:none}
+.roster-frame{position:relative;flex:1 1 auto;min-height:0;isolation:isolate}
+.directory{height:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior-y:contain;padding:6px 46px 10px 0;scrollbar-width:none}.directory::-webkit-scrollbar{display:none}
+.az-index{position:absolute;right:0;top:50%;width:39px;height:min(calc(100% - 6px),570px);max-height:none;display:grid;grid-template-rows:repeat(27,minmax(0,1fr));padding:3px 0}.az-index[hidden]{display:none}.az-index button{height:100%;min-height:0;font-size:clamp(.6rem,1.6dvh,.82rem);line-height:1}.az-index .az-top{font-size:.64rem}
+.letter-heading{scroll-margin-top:0}.end-spacer{height:6px}
+@media(max-height:550px){header p{display:none}header{padding-block:calc(5px + env(safe-area-inset-top)) 5px}h1{font-size:1.35rem}.az-index{width:70px;grid-template-rows:repeat(14,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:1fr}.directory{padding-inline-end:76px}}
+
+
+[hidden]{display:none!important}
+.search-field{margin:0;font-size:.88rem;font-weight:700}
+.search-field input{font-size:1rem}
+.file-tools{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:6px 0 9px}
+.file-tools .actions{flex:none}
+.file-tools details{position:relative;align-self:center}
+.file-tools details[open] .small{position:absolute;z-index:8;top:100%;left:0;background:#fff;border:1px solid #bad1cb;border-radius:10px;padding:12px;width:min(430px,70vw);margin:0;box-shadow:0 8px 24px #112f3720}
+@media(max-width:819px){
+ .file-tools details[open] .small{position:static;width:auto;box-shadow:none}
+}
+@media(min-width:820px){
+ body{overflow:hidden}
+ header{padding:12px clamp(20px,2.2vw,42px)}
+ header>div,main{max-width:none}
+ header>div{display:flex;gap:15px;align-items:baseline;margin:0}
+ header p{font-size:.95rem;margin:0}
+ h1{font-size:1.75rem}
+ main{display:grid;grid-template-columns:minmax(0,1fr) 64px;grid-template-rows:auto minmax(0,1fr);gap:10px 16px;padding:12px 9px 9px clamp(20px,2.2vw,42px)}
+ .controls{display:grid;grid-template-columns:minmax(200px,2fr) minmax(112px,1fr) minmax(128px,1fr) auto;gap:7px 12px;align-items:end;grid-column:1;grid-row:1;padding:0 0 8px}
+ .filters,.bar,.roster-frame{display:contents}
+ .search-field{grid-row:1;grid-column:1}
+ .filters label:first-child{grid-row:1;grid-column:2}
+ .filters label:last-child{grid-row:1;grid-column:3}
+ #add{grid-row:1;grid-column:4}
+ #search,.filters select,#add{height:44px}
+ .file-tools{grid-column:1 / 4;grid-row:2;padding:1px 0;align-items:center}
+ .file-tools .actions button{min-height:36px;font-size:.9rem;padding:6px 12px}
+ .file-tools summary{font-size:.84rem;color:#365951}
+ #count{grid-row:2;grid-column:4;justify-self:end;align-self:center;color:#365951;font-size:.9rem;white-space:nowrap}
+ #storageWarning,.controls .status{grid-column:1 / -1;margin:0}
+ .directory{grid-column:1;grid-row:2;height:100%;min-height:0;min-width:0;padding:4px 8px 16px 0;scrollbar-width:thin;scrollbar-color:#a2bab3 transparent}
+ .directory::-webkit-scrollbar{display:block;width:9px}
+ .directory::-webkit-scrollbar-thumb{background:#a2bab3;border-radius:6px}
+ #results{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #results>p,.letter-heading{grid-column:1 / -1}
+ .letter-heading{font-size:1.05rem;margin:9px 0 0;border-bottom:1px solid #c6d9d3;padding:0 0 4px}
+ .card{padding:15px 17px;height:100%;display:flex;flex-direction:column;justify-content:center;min-width:0}
+ .card strong{font-size:1.02rem}
+ .card span{font-size:.94rem}
+ .az-index{position:static;grid-column:2;grid-row:1 / -1;align-self:stretch;transform:none;width:100%;height:auto;max-height:none;min-height:0;grid-template-rows:repeat(26,minmax(0,1fr)) minmax(23px,1.18fr);grid-auto-flow:row;grid-auto-columns:auto;padding:5px;background:#e5efeb;border-color:#aec6be;gap:1px}
+ .az-index button{width:100%;font-size:clamp(.66rem,1.65dvh,.91rem);font-weight:750}
+ .az-index button:not([aria-disabled=true]):hover{background:#d2e5dc}
+ .az-index button.jumped{background:#006751;color:white}
+ .az-index .az-top{font-size:.76rem;border-radius:4px 4px 8px 8px;background:#f7faf8}
+ .return-top{width:auto;min-width:140px}
+}
+@media(min-width:1150px){#results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1720px){#results{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:820px) and (max-height:550px){
+ header{padding-block:6px}
+ .az-index{grid-template-rows:repeat(26,minmax(0,1fr)) 19px;padding:3px;gap:0}
+ .az-index button{font-size:.64rem}
+}
+
+.assignment-fields{display:grid;grid-template-columns:minmax(90px,.65fr) minmax(0,1.35fr);gap:10px}
+.assignment-fields label{margin-block:0}
+.filters select:focus-visible{outline:3px solid #168871;outline-offset:2px}
+@media(min-width:820px){
+ .controls{grid-template-columns:minmax(120px,1.2fr) minmax(120px,1fr) minmax(120px,1.25fr) auto}
+ .search-field{grid-column:1/4;grid-row:1}
+ .filters label:nth-child(1){grid-row:2;grid-column:1}
+ .filters label:nth-child(2){grid-row:2;grid-column:2}
+ .filters label:nth-child(3){grid-row:2;grid-column:3}
+ .filters label:nth-child(4){grid-row:2;grid-column:4}
+ .file-tools,#count{grid-row:3}
+}
+@media(min-width:1130px){
+ .controls{grid-template-columns:minmax(178px,1.55fr) minmax(110px,.75fr) minmax(112px,1fr) minmax(112px,1fr) minmax(148px,1.3fr) auto}
+ .search-field{grid-column:1}
+ .filters label:nth-child(1){grid-row:1;grid-column:2}
+ .filters label:nth-child(2){grid-row:1;grid-column:3}
+ .filters label:nth-child(3){grid-row:1;grid-column:4}
+ .filters label:nth-child(4){grid-row:1;grid-column:5}
+ #add{grid-column:6}
+ .file-tools{grid-column:1/6;grid-row:2}
+ #count{grid-column:6;grid-row:2}
+}
+ .contact-fields{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px}
+ .contact-fields label{margin-block:0}
+ @media(max-width:420px){.contact-fields{grid-template-columns:1fr;gap:5px}}
+
+@media(max-width:819px){.file-tools{display:block}.controls .bar{margin-block:6px}.controls summary{padding-block:4px}.filters{gap:6px 8px}.filters select{min-height:39px;padding-block:5px}.controls .actions{margin-top:5px}}
+
+.file-tools details[open] .small{position:static;width:auto;box-shadow:none;margin-top:6px}
+@media(max-width:819px){
+ .file-tools{padding:0}
+ .file-tools details{align-self:auto}
+ header{padding-block:calc(7px + env(safe-area-inset-top)) 7px}
+ h1{font-size:1.45rem}
+ .search-field input{padding-block:8px}
+ .controls .bar button{min-height:37px}
+ .controls .status{font-size:.81rem;line-height:1.25}
+}
+@media(max-width:819px) and (max-height:760px){
+ header p{display:none}
+ .az-index{width:62px;grid-template-rows:repeat(14,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:1fr}
+ .directory{padding-inline-end:69px}
+}
+.az-letter-popup{position:fixed;z-index:3;pointer-events:none;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#006751;color:#fff;font-size:1.85rem;font-weight:750;line-height:1;box-shadow:0 4px 14px #112f3738;opacity:0;transform:translate(-100%,-50%);transition:opacity 220ms ease-out}
+.az-letter-popup.is-visible{opacity:1;transition-duration:90ms}
+@media(prefers-reduced-motion:reduce){.az-letter-popup{transition:none}}
+#editor{padding:0;overflow:hidden;background:#fff}
+#editor #form{display:flex;flex-direction:column;max-height:92dvh}
+.editor-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;flex:none;padding:9px 12px;border-bottom:1px solid #c6d9d3;background:#fff}
+.editor-toolbar h2{text-align:center;font-size:1rem;line-height:1.2}
+.editor-toolbar button{padding-inline:10px}
+.editor-fields{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding:3px 16px 18px;scroll-padding:12px}
+.editor-delete{margin-top:18px;padding-top:14px;border-top:1px solid #c6d9d3}
+/* The scroll frame is keyboard-focusable, but taps should not ring the entire list. */
+#rosterScroll{-webkit-tap-highlight-color:transparent}
+#rosterScroll:focus{outline:none}
+#rosterScroll:focus-visible:not([data-pointer-focus]){outline:2px solid #168871;outline-offset:-2px}
+</style></head><body><header><div><h1>People &amp; Sites</h1><p>Find who works where.</p></div></header><main><div class="controls">
+<label class="search-field">Search<input type="search" id="search" placeholder="Name, location, queue, or phone" autocomplete="off"></label>
+<div class="filters"><label>Area<select id="areaFilter"><option value="">All areas</option></select></label><label>Site<select id="siteFilter"><option value="">All sites</option></select></label><label>Leader<select id="managerFilter"><option value="">All leaders</option></select></label><label>Field Service Queue<select id="queueFilter"><option value="">All queues</option></select></label></div>
+<div class="bar"><span id="count"></span><button type="button" class="primary" id="add">Add person</button></div>
+<div class="file-tools"><details><summary>Import, export &amp; storage</summary><div class="actions"><button id="import">Import CSV</button><button id="export">Export CSV</button><button id="sample">CSV template</button><button id="clear" hidden>Remove examples</button><input type="file" id="file" accept=".csv,text/csv" hidden></div><p class="small">Import your existing roster CSV. Matching names and sites can receive updated Manager, Area, Field Services Queue, Cell phone, and Trinity Health Email values. Open a person’s record to see contact details. Use an optional Previous Site column to move an existing person without creating a duplicate. Blank CSV cells don’t erase existing values. Your roster stays in this app on this device. It does not sync with the PC. Use Export CSV to back up or move your roster.</p></details></div>
+<p id="storageWarning" class="small" hidden>Browser storage is unavailable. Changes last only until you close this tab. Export CSV before leaving.</p><p class="small status" id="status" role="status"></p></div>
+<div class="roster-frame">
+  <div class="directory" id="rosterScroll" role="region" aria-label="Scrollable roster" tabindex="0"><section id="results" aria-label="People"></section><button type="button" class="return-top" id="returnTop">Back to top</button><div class="end-spacer" aria-hidden="true"></div></div>
+  <nav id="az" class="az-index" aria-label="Jump to first name by letter" hidden></nav>
+  <span id="azLetterPopup" class="az-letter-popup" aria-hidden="true"></span>
+</div></main>
+<dialog id="editor" aria-labelledby="editorTitle"><form id="form">
+<div class="editor-toolbar"><button type="button" id="cancel">Cancel</button><h2 id="editorTitle" tabindex="-1" autofocus>Add person</h2><button type="submit" class="primary">Save</button></div>
+<div class="editor-fields" id="editorFields">
+<label>Name <input name="name" required maxlength="120" autocomplete="off"></label>
+<label>Role <input name="role" maxlength="120" autocomplete="off"></label>
+<label>Leader <input name="manager" maxlength="120" autocomplete="off"></label>
+<div class="contact-fields"><label>Cell phone <input type="tel" name="cell_phone" maxlength="60" autocomplete="off" placeholder="Optional"></label>
+<label>Trinity Health Email <input type="email" name="trinity_email" maxlength="254" autocomplete="off" placeholder="Optional"></label></div>
+<label>Home site <input name="site" maxlength="160" autocomplete="off"></label>
+<div class="assignment-fields"><label>Area <input name="area" maxlength="120" autocomplete="off" placeholder="Optional"></label>
+<label>Field Services Queue <input name="queue" maxlength="200" autocomplete="off" placeholder="Optional"></label></div>
+<label>City / state <input name="location" maxlength="160" autocomplete="off"></label>
+<label>Coverage <input name="coverage" maxlength="300" placeholder="Other sites or regions" autocomplete="off"></label>
+<label>Notes <textarea name="notes" maxlength="800" rows="2"></textarea></label>
+<div class="editor-delete" id="editorDelete" hidden><button type="button" class="danger" id="remove">Delete</button></div>
+</div></form></dialog>
+<script src="app.js?v=9" defer></script></body></html>

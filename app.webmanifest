@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "People & Sites",
+  "short_name": "People & Sites",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f3",
+  "theme_color": "#112f37",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "scope": "./"
+}
