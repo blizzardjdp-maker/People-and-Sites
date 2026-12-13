@@ -127,7 +127,8 @@ main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;pa
 #rosterScroll{-webkit-tap-highlight-color:transparent}
 #rosterScroll:focus{outline:none}
 #rosterScroll:focus-visible:not([data-pointer-focus]){outline:2px solid #168871;outline-offset:-2px}
-</style></head><body><header><div><h1>People &amp; Sites</h1><p>Find who works where.</p></div></header><main><div class="controls">
+.release-label{display:inline-block;vertical-align:middle;margin-inline-start:.35em;padding:.16em .48em;border:1px solid #90b4ac;border-radius:999px;color:#d7f2eb;font-size:.68rem;line-height:1.3;letter-spacing:.025em;white-space:nowrap}
+</style></head><body><header><div><h1>People &amp; Sites <span class="release-label">v1.1</span></h1><p>Find who works where.</p></div></header><main><div class="controls">
 <label class="search-field">Search<input type="search" id="search" placeholder="Name, location, queue, or phone" autocomplete="off"></label>
 <div class="filters"><label>Area<select id="areaFilter"><option value="">All areas</option></select></label><label>Site<select id="siteFilter"><option value="">All sites</option></select></label><label>Leader<select id="managerFilter"><option value="">All leaders</option></select></label><label>Field Service Queue<select id="queueFilter"><option value="">All queues</option></select></label></div>
 <div class="bar"><span id="count"></span><button type="button" class="primary" id="add">Add person</button></div>
